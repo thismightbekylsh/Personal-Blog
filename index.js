@@ -50,11 +50,11 @@ async function renderHome(res){
         <body>
             <header><h1>Personal Blog</h1></header>
         `);
-    posts.forEach((post) => {
+    posts.forEach((post, index) => {
         res.write(`
                 <p>
                 ${post.title}
-                <span>${post.created_At}</span>
+                <a href = "article/${index}"><span>${post.created_At}</span><a>
                 </p>
             `);
     })
