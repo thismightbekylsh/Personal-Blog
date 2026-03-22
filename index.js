@@ -23,7 +23,7 @@ const server = http.createServer((req, res) => {
 
 async function renderHome(res){
     checkPost();
-    const posts = getPosts("/post");
+    const posts = getPosts();
 
     res.write(`
         <html lang="pt-br">
@@ -34,7 +34,6 @@ async function renderHome(res){
         <body>
             <header><h1>Personal Blog</h1></header>
         `);
-    console.log(posts);
     posts.forEach((post) => {
         res.write(`
                 <p>
@@ -73,10 +72,11 @@ function renderError404(res){
 
 function checkPost()
 {
+    const folder = path.join(__dirname, 'post');
     //Checks if there is a post folder. If not, creates it
     try
     {
-        if(!fs.existsSync("/post"))
+        if(!fs.existsSync(folder))
         {
             fs.mkdirSync("/post");
         }
@@ -87,13 +87,14 @@ function checkPost()
     }
 }
 
-function getPosts(folder)
+function getPosts()
 {
+    const folder = path.join(__dirname, 'post');
     //Array with the posts path
     const paths = fs.readdirSync(folder).map(post => {
         return path.join(folder, post);
     });
-    
+
     //Get the json data from each file
     const posts = paths.map(post => {
         const data = fs.readFileSync(post, "utf-8");
