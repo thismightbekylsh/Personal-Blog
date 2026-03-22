@@ -46,8 +46,8 @@ async function renderHome(res){
     posts.forEach((post, index) => {
         res.write(`
                 <p>
-                ${post.title}
-                <a href = "article/${index}"><span>${post.created_At}</span><a>
+                <a href = "article/${index}">${post.title}<a>
+                <span>${post.created_At}</span>
                 </p>
             `);
     })
