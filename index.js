@@ -11,7 +11,7 @@ const server = http.createServer((req, res) => {
     if(url === "/")
         renderHome(res);
 
-    else if(url.startsWith('/post'))
+    else if(url.startsWith('/article'))
         renderPost(url, res);
 
     else if(url === "/admin")
@@ -30,6 +30,22 @@ async function renderHome(res){
         <head>
             <meta charset='utf-8'>
             <title>Home</title>
+            <style>
+                body{
+                    background-color: #0f0f0f;
+                    text-align: center
+                }
+                h1, p{
+                    color: white
+                }
+                p{
+                    font-size: 1.2em;
+                }
+                span{
+                    padding-left: 50px;
+                    color: grey;
+                }  
+            </style
         </head>
         <body>
             <header><h1>Personal Blog</h1></header>
@@ -50,7 +66,7 @@ function renderAdmin(res){
 
 }
 
-function renderPost(url, res){
+function renderArticle(url, res){
 
 }
 
