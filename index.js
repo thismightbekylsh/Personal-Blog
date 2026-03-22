@@ -6,6 +6,8 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, {"Content-Type": "text/html; charset='utf-8'"})
     const url = req.url;
 
+    res.write("<!DOCTYPE html>");
+
     if(url === "/")
         renderHome(res);
 
@@ -22,6 +24,27 @@ const server = http.createServer((req, res) => {
 async function renderHome(res){
     checkPost();
     const posts = getPosts("/post");
+
+    res.write(`
+        <html lang="pt-br">
+        <head>
+            <meta charset='utf-8'>
+            <title>Home</title>
+        </head>
+        <body>
+            <header><h1>Personal Blog</h1></header>
+        `);
+    console.log(posts);
+    posts.forEach((post) => {
+        res.write(`
+                <p>
+                ${post.title}
+                <span>${post.created_At}</span>
+                </p>
+            `);
+    })
+    
+    res.end(`</body></html/`);
 }
 
 function renderAdmin(res){
@@ -34,19 +57,17 @@ function renderPost(url, res){
 
 function renderError404(res){
     //Render a error message if no page is found in the path
-    res.writeHead(404, {"Content-Type": "text/html; charset=utf-8"});
     res.end(`
-        <!DOCTYPE html>
-            <html lang="pt-br">
-            <head>
-                <meta charset = "utf-8">
-                <title>404 - Page not found</title>
-            </head>
-            <body>
-                <h1>Page Not found</h1>
-                <p>Error 404</p>
-            </body>
-            </html>
+        <html lang="pt-br">
+        <head>
+            <meta charset = "utf-8">
+            <title>404 - Page not found</title>
+        </head>
+        <body>
+            <h1>Page Not found</h1>
+            <p>Error 404</p>
+        </body>
+        </html>
         `);
 }
 
