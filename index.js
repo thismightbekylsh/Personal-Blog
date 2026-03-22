@@ -31,13 +31,6 @@ async function renderHome(res){
             <meta charset='utf-8'>
             <title>Home</title>
             <style>
-                body{
-                    background-color: #0f0f0f;
-                    text-align: center
-                }
-                h1, p{
-                    color: white
-                }
                 p{
                     font-size: 1.2em;
                 }
