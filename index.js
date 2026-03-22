@@ -67,7 +67,30 @@ function renderAdmin(res){
 }
 
 function renderArticle(url, res){
-    
+    const splited = url.split("/");
+
+    const post = getPosts()[splited[2]];
+
+    if(!post)
+        renderError404();
+    else
+    {
+        res.write(`
+            <html lang="pt-br">
+            <head>
+                <meta charset='utf-8'>
+                <title>Home</title>
+            </head>
+            <body>
+                <h1>${post.title}</h1>
+                <h3>${post.created_At}</h3>
+                <p>${post.content}</p>
+                <br>
+                <a href = "/">Back</a>
+            `);
+
+        res.end(`</body></html>`);
+    }
 }
 
 function renderError404(res){
