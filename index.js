@@ -43,7 +43,7 @@ async function renderHome(res){
             `);
     })
     
-    res.end(`</body></html/`);
+    res.end(`</body></html>`);
 }
 
 function renderAdmin(res){
