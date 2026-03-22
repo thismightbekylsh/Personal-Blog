@@ -3,6 +3,7 @@ const fs = require ('fs');
 const path = require('path');
 
 const server = http.createServer((req, res) => {
+    checkPost();
     res.writeHead(200, {"Content-Type": "text/html; charset='utf-8'"})
     const url = req.url;
 
@@ -12,7 +13,7 @@ const server = http.createServer((req, res) => {
         renderHome(res);
 
     else if(url.startsWith('/article'))
-        renderPost(url, res);
+        renderArticle(url, res);
 
     else if(url === "/admin")
         renderAdmin(res); 
@@ -22,7 +23,6 @@ const server = http.createServer((req, res) => {
 }).listen(8000);
 
 async function renderHome(res){
-    checkPost();
     const posts = getPosts();
 
     res.write(`
@@ -67,7 +67,7 @@ function renderAdmin(res){
 }
 
 function renderArticle(url, res){
-
+    
 }
 
 function renderError404(res){
