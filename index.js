@@ -84,8 +84,8 @@ function renderAdmin(res, req){
         res.write(`
                 <p>
                 <a href = "article/${index}">${post.title}</a>
-                <button onclick = "editPost(${index})")></button>
-                <button onclick = "removePost(${index})"></button>
+                <button onclick = "editPost(${index})")>Edit</button>
+                <button onclick = "removePost(${index})">Remove</button>
                 </p>'
             `);
     })
